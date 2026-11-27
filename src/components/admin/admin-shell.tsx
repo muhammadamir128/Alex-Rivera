@@ -288,14 +288,14 @@ function SidebarContent({
                     className={cn(
                       "group relative flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all",
                       active
-                        ? "bg-gradient-to-r from-blue-500/20 to-violet-600/15 text-white ring-1 ring-white/10 font-semibold shadow-sm shadow-blue-500/5"
+                        ? "bg-gradient-to-r from-blue-500/15 to-violet-600/15 dark:from-blue-500/20 dark:to-violet-600/15 text-blue-700 dark:text-white ring-1 ring-blue-500/20 dark:ring-white/10 font-semibold shadow-sm shadow-blue-500/5"
                         : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                     )}
                   >
                     {active && (
-                      <span className="absolute left-0 top-1/2 h-4 -translate-y-1/2 w-0.5 rounded-full bg-gradient-to-b from-blue-400 to-violet-500" />
+                      <span className="absolute left-0 top-1/2 h-4 -translate-y-1/2 w-0.5 rounded-full bg-gradient-to-b from-blue-500 to-violet-600 dark:from-blue-400 dark:to-violet-500" />
                     )}
-                    <Icon className={cn("h-4 w-4 shrink-0 transition-colors", active ? "text-blue-400" : "text-muted-foreground group-hover:text-foreground")} />
+                    <Icon className={cn("h-4 w-4 shrink-0 transition-colors", active ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground group-hover:text-foreground")} />
                     <span className="truncate">{item.label}</span>
                     {item.href === "/admin/messages" && unreadCount > 0 && (
                       <span className="ml-auto rounded-full bg-blue-500 px-1.5 py-0.2 text-[10px] font-bold text-white shadow-sm shadow-blue-500/40">

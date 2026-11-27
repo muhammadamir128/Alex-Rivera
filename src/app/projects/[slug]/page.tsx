@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   ArrowLeft,
   ExternalLink,
-  Github,
   Star,
   Calendar,
   Tag,
@@ -106,18 +105,6 @@ export default async function ProjectDetailPage({ params }: Params) {
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-1.5 h-4 w-4" />
                       Visit live site
-                    </a>
-                  </Button>
-                )}
-                {project.repoUrl && (
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="border-white/10 bg-white/5 hover:bg-white/10"
-                  >
-                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="mr-1.5 h-4 w-4" />
-                      Source code
                     </a>
                   </Button>
                 )}

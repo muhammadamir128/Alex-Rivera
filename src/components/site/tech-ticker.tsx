@@ -190,7 +190,7 @@ export function TechTicker() {
     const ctx = gsap.context(() => {
       gsap.to(el, {
         x: -width,
-        duration: 38,
+        duration: 85,
         ease: "none",
         repeat: -1,
       });

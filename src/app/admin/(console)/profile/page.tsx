@@ -17,6 +17,11 @@ import {
   RotateCcw,
   Crop,
   ZoomIn,
+  ScanFace,
+  Crosshair,
+  ArrowDownToLine,
+  MoveVertical,
+  MoveHorizontal,
 } from "lucide-react";
 import { toast } from "sonner";
 import { api, uploadFile, useAsync } from "@/components/admin/use-async";
@@ -436,15 +441,23 @@ export default function AdminProfilePage() {
 
               {/* Picture Adjustment & Framing Controls */}
               {avatarUrl && (
-                <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <SlidersHorizontal className="h-4 w-4 text-blue-400" />
-                      <span className="text-xs font-semibold text-foreground">
-                        Picture Alignment & Face Focus
-                      </span>
+                <div className="mt-3 rounded-2xl border border-hairline bg-panel-inset p-4 sm:p-5 space-y-4">
+                  {/* Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/20">
+                        <SlidersHorizontal className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs font-semibold text-foreground">
+                          Picture Alignment &amp; Face Focus
+                        </h3>
+                        <p className="text-[11px] text-muted-foreground">
+                          Adjust framing for your 4:5 hero portrait
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <Button
                         type="button"
                         variant="ghost"
@@ -455,9 +468,9 @@ export default function AdminProfilePage() {
                           setAvatarZoom(100);
                           toast.info("Reset to Face Focus (15%)");
                         }}
-                        className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+                        className="h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground"
                       >
-                        <RotateCcw className="mr-1 h-3 w-3" />
+                        <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
                         Reset
                       </Button>
                       <Button
@@ -466,151 +479,193 @@ export default function AdminProfilePage() {
                         size="sm"
                         disabled={cropping}
                         onClick={handleCropAndSave}
-                        className="h-7 border-blue-500/30 bg-blue-500/10 px-2.5 text-[11px] text-blue-300 hover:bg-blue-500/20 hover:text-blue-200"
+                        className="h-8 border-blue-500/30 bg-blue-500/10 px-3 text-xs font-medium text-blue-600 dark:text-blue-300 hover:bg-blue-500/20 hover:text-blue-700 dark:hover:text-blue-200"
                       >
                         {cropping ? (
                           <>
-                            <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
                             Cropping…
                           </>
                         ) : (
                           <>
-                            <Crop className="mr-1 h-3 w-3" />
-                            Crop & Save Permanently
+                            <Crop className="mr-1.5 h-3.5 w-3.5" />
+                            Crop &amp; Save
                           </>
                         )}
                       </Button>
                     </div>
                   </div>
 
-                  {/* Quick Presets */}
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      Quick Alignment Presets:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAvatarPosY(12);
-                          setAvatarPosX(50);
-                        }}
-                        className={cn(
-                          "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border",
-                          avatarPosY <= 15
-                            ? "border-blue-500 bg-blue-500/20 text-blue-300"
-                            : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
-                        )}
-                      >
-                        👤 Face / Head (12%)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAvatarPosY(25);
-                          setAvatarPosX(50);
-                        }}
-                        className={cn(
-                          "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border",
-                          avatarPosY > 15 && avatarPosY <= 35
-                            ? "border-blue-500 bg-blue-500/20 text-blue-300"
-                            : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
-                        )}
-                      >
-                        👔 Upper Body (25%)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAvatarPosY(50);
-                          setAvatarPosX(50);
-                        }}
-                        className={cn(
-                          "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border",
-                          avatarPosY > 35 && avatarPosY <= 65
-                            ? "border-blue-500 bg-blue-500/20 text-blue-300"
-                            : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
-                        )}
-                      >
-                        🎯 Center (50%)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAvatarPosY(80);
-                          setAvatarPosX(50);
-                        }}
-                        className={cn(
-                          "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border",
-                          avatarPosY > 65
-                            ? "border-blue-500 bg-blue-500/20 text-blue-300"
-                            : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
-                        )}
-                      >
-                        🧍 Lower / Waist (80%)
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Range sliders */}
-                  <div className="grid gap-3 sm:grid-cols-3 pt-1">
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-muted-foreground">Vertical (Y)</span>
-                        <span className="font-mono text-blue-400 font-medium">{avatarPosY}%</span>
+                  {/* Body: Live 4:5 Frame Preview + Presets & Sliders */}
+                  <div className="grid gap-4 sm:grid-cols-[132px_1fr] items-start">
+                    {/* Live 4:5 Portrait Frame Preview */}
+                    <div className="mx-auto w-32 sm:w-full space-y-1.5">
+                      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-hairline bg-background/60 shadow-inner">
+                        <img
+                          src={avatarUrl}
+                          alt="Hero framing preview"
+                          className="h-full w-full object-cover transition-all duration-150"
+                          style={{
+                            objectPosition: `${avatarPosX}% ${avatarPosY}%`,
+                            transform: avatarZoom !== 100 ? `scale(${avatarZoom / 100})` : undefined,
+                          }}
+                        />
+                        {/* Subtle framing guide lines */}
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-25"
+                        >
+                          <div className="border-r border-b border-white/60" />
+                          <div className="border-r border-b border-white/60" />
+                          <div className="border-b border-white/60" />
+                          <div className="border-r border-b border-white/60" />
+                          <div className="border-r border-b border-white/60" />
+                          <div className="border-b border-white/60" />
+                          <div className="border-r border-white/60" />
+                          <div className="border-r border-white/60" />
+                          <div />
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        value={avatarPosY}
-                        onChange={(e) => setAvatarPosY(Number(e.target.value))}
-                        className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                      />
-                      <div className="flex justify-between text-[9px] text-muted-foreground/60">
-                        <span>Top (Head)</span>
-                        <span>Bottom</span>
+                      <div className="text-center font-mono text-[10px] text-muted-foreground">
+                        {avatarPosX}% · {avatarPosY}% · {(avatarZoom / 100).toFixed(1)}x
                       </div>
                     </div>
 
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-muted-foreground">Horizontal (X)</span>
-                        <span className="font-mono text-blue-400 font-medium">{avatarPosX}%</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        value={avatarPosX}
-                        onChange={(e) => setAvatarPosX(Number(e.target.value))}
-                        className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                      />
-                      <div className="flex justify-between text-[9px] text-muted-foreground/60">
-                        <span>Left</span>
-                        <span>Right</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-muted-foreground">Zoom / Scale</span>
-                        <span className="font-mono text-blue-400 font-medium">
-                          {(avatarZoom / 100).toFixed(1)}x
+                    {/* Controls */}
+                    <div className="space-y-4 min-w-0">
+                      {/* Quick Alignment Presets */}
+                      <div className="space-y-2">
+                        <span className="block text-[11px] font-medium text-muted-foreground">
+                          Quick Presets
                         </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          {[
+                            {
+                              label: "Face",
+                              pct: "12%",
+                              y: 12,
+                              active: avatarPosY <= 15,
+                              Icon: ScanFace,
+                            },
+                            {
+                              label: "Upper",
+                              pct: "25%",
+                              y: 25,
+                              active: avatarPosY > 15 && avatarPosY <= 35,
+                              Icon: UserRound,
+                            },
+                            {
+                              label: "Center",
+                              pct: "50%",
+                              y: 50,
+                              active: avatarPosY > 35 && avatarPosY <= 65,
+                              Icon: Crosshair,
+                            },
+                            {
+                              label: "Lower",
+                              pct: "80%",
+                              y: 80,
+                              active: avatarPosY > 65,
+                              Icon: ArrowDownToLine,
+                            },
+                          ].map((preset) => {
+                            const PresetIcon = preset.Icon;
+                            return (
+                              <button
+                                key={preset.label}
+                                type="button"
+                                onClick={() => {
+                                  setAvatarPosY(preset.y);
+                                  setAvatarPosX(50);
+                                }}
+                                className={cn(
+                                  "flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center transition-all cursor-pointer",
+                                  preset.active
+                                    ? "border-blue-500 bg-blue-500/12 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-500/20"
+                                    : "border-hairline bg-background/60 dark:bg-white/[0.03] text-muted-foreground hover:border-blue-500/30 hover:text-foreground"
+                                )}
+                              >
+                                <PresetIcon className="h-3.5 w-3.5" />
+                                <span className="text-[11px] font-medium leading-none">
+                                  {preset.label}
+                                </span>
+                                <span className="font-mono text-[9px] opacity-70 leading-none">
+                                  {preset.pct}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min={100}
-                        max={200}
-                        step={5}
-                        value={avatarZoom}
-                        onChange={(e) => setAvatarZoom(Number(e.target.value))}
-                        className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                      />
-                      <div className="flex justify-between text-[9px] text-muted-foreground/60">
-                        <span>1.0x (Normal)</span>
-                        <span>2.0x (Close-up)</span>
+
+                      {/* Sliders */}
+                      <div className="space-y-3">
+                        {[
+                          {
+                            label: "Vertical (Y)",
+                            value: avatarPosY,
+                            min: 0,
+                            max: 100,
+                            step: 1,
+                            display: `${avatarPosY}%`,
+                            minLabel: "Top (Head)",
+                            maxLabel: "Bottom",
+                            onChange: setAvatarPosY,
+                            Icon: MoveVertical,
+                          },
+                          {
+                            label: "Horizontal (X)",
+                            value: avatarPosX,
+                            min: 0,
+                            max: 100,
+                            step: 1,
+                            display: `${avatarPosX}%`,
+                            minLabel: "Left",
+                            maxLabel: "Right",
+                            onChange: setAvatarPosX,
+                            Icon: MoveHorizontal,
+                          },
+                          {
+                            label: "Zoom / Scale",
+                            value: avatarZoom,
+                            min: 100,
+                            max: 200,
+                            step: 5,
+                            display: `${(avatarZoom / 100).toFixed(1)}x`,
+                            minLabel: "1.0x (Normal)",
+                            maxLabel: "2.0x (Close-up)",
+                            onChange: setAvatarZoom,
+                            Icon: ZoomIn,
+                          },
+                        ].map((slider) => {
+                          const SliderIcon = slider.Icon;
+                          return (
+                            <div key={slider.label} className="space-y-1.5">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="inline-flex items-center gap-1.5 font-medium text-foreground/85">
+                                  <SliderIcon className="h-3.5 w-3.5 text-muted-foreground" />
+                                  {slider.label}
+                                </span>
+                                <span className="rounded-md bg-blue-500/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                                  {slider.display}
+                                </span>
+                              </div>
+                              <input
+                                type="range"
+                                min={slider.min}
+                                max={slider.max}
+                                step={slider.step}
+                                value={slider.value}
+                                onChange={(e) => slider.onChange(Number(e.target.value))}
+                                className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/15 appearance-none cursor-pointer accent-blue-600 dark:accent-blue-500"
+                              />
+                              <div className="flex justify-between text-[10px] text-muted-foreground/70">
+                                <span>{slider.minLabel}</span>
+                                <span>{slider.maxLabel}</span>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

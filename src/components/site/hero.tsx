@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Twitter, Mail, Sparkles, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Linkedin, Twitter, Mail, Sparkles, Download } from "lucide-react";
 import type { ProfileData } from "@/lib/data";
 import { Magnetic } from "@/components/site/magnetic";
 
@@ -156,7 +156,6 @@ export function Hero({ profile }: { profile: ProfileData }) {
             </span>
             <div className="h-px w-8 sm:w-12 bg-gradient-to-r from-slate-400/40 dark:from-white/25 to-transparent" />
             <div className="flex items-center gap-1.5">
-              {s.github && <Social href={s.github} label="GitHub"><Github className="h-4 w-4" /></Social>}
               {s.linkedin && <Social href={s.linkedin} label="LinkedIn"><Linkedin className="h-4 w-4" /></Social>}
               {s.twitter && <Social href={s.twitter} label="Twitter"><Twitter className="h-4 w-4" /></Social>}
               {s.email && <Social href={`mailto:${s.email}`} label="Email"><Mail className="h-4 w-4" /></Social>}

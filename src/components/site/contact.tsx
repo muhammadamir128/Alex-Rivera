@@ -268,7 +268,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     onBlur={() => setTouched({ ...touched, name: true })}
-                    placeholder="Ada Lovelace"
+                    placeholder="Enter your name"
                     className={cn(
                       "bg-panel-inset border-hairline text-foreground placeholder:text-muted-foreground transition-colors focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/20",
                       touched.name && errors.name && "border-red-400/50",
@@ -284,7 +284,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     onBlur={() => setTouched({ ...touched, email: true })}
-                    placeholder="ada@example.com"
+                    placeholder="Enter your email address"
                     className={cn(
                       "bg-panel-inset border-hairline text-foreground placeholder:text-muted-foreground transition-colors focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/20",
                       touched.email && errors.email && "border-red-400/50",
@@ -312,7 +312,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     onBlur={() => setTouched({ ...touched, message: true })}
-                    placeholder="Tell me about your project, timeline, and budget…"
+                    placeholder="How can I help you?"
                     rows={5}
                     className={cn(
                       "bg-panel-inset border-hairline text-foreground resize-none placeholder:text-muted-foreground transition-colors focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/20",

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Github,
   Linkedin,
   Twitter,
   Mail,
@@ -113,11 +112,6 @@ export function Footer({ profile }: { profile: ProfileData }) {
 
           {/* Right: Social Icons */}
           <div className="flex items-center gap-2">
-            {s.github && (
-              <SocialButton href={s.github} label="GitHub">
-                <Github className="h-4 w-4" />
-              </SocialButton>
-            )}
             {s.linkedin && (
               <SocialButton href={s.linkedin} label="LinkedIn">
                 <Linkedin className="h-4 w-4" />

@@ -293,56 +293,7 @@ async function main() {
   }
   console.log(`✓ ${testimonials.length} testimonials seeded`);
 
-  // --- Sample messages with distributed recent dates ---
-  await prisma.message.deleteMany({});
   const now = new Date();
-  const sampleMessages = [
-    {
-      name: "Dana Foster",
-      email: "dana@northwind.io",
-      message:
-        "Hi Alex — we're putting together a small team for a 6-month build and your portfolio stood out. Could we set up a 30-min intro call next week?",
-      isRead: false,
-      createdAt: new Date(now.getTime() - 1000 * 60 * 60 * 5), // 5 hours ago
-    },
-    {
-      name: "Chris Mehta",
-      email: "chris@studio-nine.com",
-      message:
-        "Loved the Aurora Analytics writeup. Curious whether the event pipeline approach would fit a smaller dataset (~50M rows/month).",
-      isRead: true,
-      createdAt: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 2), // 2 days ago
-    },
-    {
-      name: "Lena Park",
-      email: "lena@designhouse.co",
-      message:
-        "Your design system work is exactly what our team needs help with right now. Are you available for a contract engagement in Q2?",
-      isRead: false,
-      createdAt: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 5), // 5 days ago
-    },
-    {
-      name: "Marcus Vance",
-      email: "marcus@finscale.tech",
-      message:
-        "Incredible portfolio! We are scaling our Next.js frontend architecture and would love your consulting guidance.",
-      isRead: true,
-      createdAt: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 8), // 8 days ago
-    },
-    {
-      name: "Elena Rostova",
-      email: "elena@craftdigital.com",
-      message:
-        "Hey! Are you currently taking on freelance projects for Q4? Let's connect.",
-      isRead: true,
-      createdAt: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 11), // 11 days ago
-    },
-  ];
-
-  for (const m of sampleMessages) {
-    await prisma.message.create({ data: m });
-  }
-  console.log(`✓ ${sampleMessages.length} messages seeded with distributed dates`);
 
   // --- Page Views ---
   await prisma.pageView.deleteMany({});
