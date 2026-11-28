@@ -365,10 +365,6 @@ export function Contact({ profile }: { profile: ProfileData }) {
                     </AnimatePresence>
                   </Button>
                 </Magnetic>
-
-                <p className="text-center text-xs text-slate-600">
-                  Protected by honeypot + rate limiting. No spam, ever.
-                </p>
               </div>
             </form>
           </motion.div>

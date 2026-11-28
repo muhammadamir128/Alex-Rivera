@@ -18,7 +18,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Star, ExternalLink, Github, Pencil, Trash2 } from "lucide-react";
+import { GripVertical, Star, ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
@@ -286,17 +286,6 @@ function SortableProjectRow({
               aria-label="Live site"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          )}
-          {p.repoUrl && (
-            <a
-              href={p.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground hover:bg-white/5 hover:text-foreground"
-              aria-label="Source code"
-            >
-              <Github className="h-3.5 w-3.5" />
             </a>
           )}
           <button

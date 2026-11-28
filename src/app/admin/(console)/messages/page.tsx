@@ -13,7 +13,6 @@ import {
   Search,
   ShieldAlert,
   Send,
-  X,
   Copy,
   Check,
   ChevronLeft,
@@ -527,24 +526,13 @@ export default function AdminMessagesPage() {
       {/* Reply compose dialog */}
       <Dialog open={replyOpen} onOpenChange={setReplyOpen}>
         <DialogContent className="max-h-[88vh] gap-0 overflow-hidden border-hairline bg-panel-deep p-0 backdrop-blur-2xl sm:max-w-2xl sm:rounded-3xl">
-          <DialogHeader className="border-b border-white/5 px-6 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <DialogTitle className="font-display text-lg font-semibold">
-                  Reply to {selected?.name}
-                </DialogTitle>
-                <DialogDescription className="text-xs">
-                  to {selected?.email}
-                </DialogDescription>
-              </div>
-              <button
-                onClick={() => setReplyOpen(false)}
-                className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground hover:bg-white/5 hover:text-foreground"
-                aria-label="Close"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+          <DialogHeader className="border-b border-white/5 px-6 py-4 pr-12">
+            <DialogTitle className="font-display text-lg font-semibold">
+              Reply to {selected?.name}
+            </DialogTitle>
+            <DialogDescription className="text-xs">
+              to {selected?.email}
+            </DialogDescription>
           </DialogHeader>
 
           <div className="flex-1 overflow-y-auto px-6 py-5">
