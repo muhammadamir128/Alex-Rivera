@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Keyboard, X } from "lucide-react";
+import { Keyboard } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -97,7 +97,7 @@ export function ShortcutsHelp({
         <DialogDescription className="sr-only">
           List of available keyboard shortcuts in the admin panel.
         </DialogDescription>
-        <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
+        <div className="flex items-center border-b border-white/5 px-5 py-4 pr-12">
           <div className="flex items-center gap-2.5">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 text-white">
               <Keyboard className="h-4 w-4" />
@@ -107,13 +107,6 @@ export function ShortcutsHelp({
               <p className="text-[11px] text-muted-foreground">Press ? anytime to toggle</p>
             </div>
           </div>
-          <button
-            onClick={() => setOpen(false)}
-            className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground hover:bg-white/5 hover:text-foreground"
-            aria-label="Close"
-          >
-            <X className="h-4 w-4" />
-          </button>
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto p-4">

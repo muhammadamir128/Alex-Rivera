@@ -15,8 +15,6 @@ import { getProjectBySlug, getRelatedProjects, getProjectNav, getProfile } from 
 import { CaseStudy } from "@/components/site/case-study";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SiteHeader } from "@/components/site/header";
-import { Footer } from "@/components/site/footer";
 import { Reveal } from "@/components/site/reveal";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { ShareButton } from "@/components/site/share-button";
@@ -52,9 +50,8 @@ export default async function ProjectDetailPage({ params }: Params) {
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  const [related, profile, nav] = await Promise.all([
+  const [related, nav] = await Promise.all([
     getRelatedProjects(project, 3),
-    getProfile(),
     getProjectNav(project),
   ]);
 
@@ -62,8 +59,7 @@ export default async function ProjectDetailPage({ params }: Params) {
     <div className="flex min-h-screen flex-col">
       <PageViewTracker path={`/projects/${project.slug}`} slug={project.slug} />
       <ReadingProgress />
-      <SiteHeader name={profile.name} socials={profile.socialLinks} />
-      <main className="flex-1 pt-28 pb-20">
+      <main className="flex-1 pt-12 sm:pt-16 pb-20">
         <article className="mx-auto max-w-4xl px-4 sm:px-6">
           {/* breadcrumb / back */}
           <Reveal>
@@ -333,7 +329,6 @@ export default async function ProjectDetailPage({ params }: Params) {
           </Reveal>
         </section>
       </main>
-      <Footer profile={profile} />
     </div>
   );
 }
